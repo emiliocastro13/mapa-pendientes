@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mapa de pendientes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171c);--ink:light-dark(#171a20,#f1f3f6);--sub:light-dark(#59606c,#a9b1bd);--caja:light-dark(#f3f4f6,#222730);
+--rojo:light-dark(#c62828,#ff8a80);--rojobg:light-dark(#ffe3e0,#4a1f1f);--ambar:light-dark(#7a4b00,#ffd27a);--ambarbg:light-dark(#ffedc2,#46340f);--verde:light-dark(#1d6b3a,#8fdca9)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.35 Figtree,system-ui,sans-serif}
+header{padding:28px max(20px,3vw) 12px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(30px,4vw,42px);line-height:1.05;font-weight:800}
+#cuando{margin:6px 0 0;color:var(--sub);font-size:14px}
+.botones{display:flex;gap:8px}
+.botones button{font:700 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--caja);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--c,#2f6fed);outline-offset:2px}
+#pronto{padding:4px max(20px,3vw) 12px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
+#pronto b{font-weight:700}
+#lienzo{overflow-x:auto;padding:16px max(20px,3vw) 64px}
+#mapa{position:relative;width:max-content}
+#mapa svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+li{display:flex;align-items:center;gap:38px}
+.n{position:relative;font:inherit;text-align:left;color:inherit;border:0;border-radius:12px;padding:9px 14px;width:max-content;max-width:262px;background:var(--caja)}
+button.n{cursor:pointer;padding-right:44px}
+.n.raiz{background:var(--ink);color:var(--bg);font-weight:800;font-size:20px;border-radius:26px;padding:14px 22px}
+.n.area{background:var(--c);color:var(--cs);font-weight:800;font-size:18px;border-radius:22px}
+.n.seccion{background:none;border:2px solid var(--c);font-weight:700}
+.n.detalle{background:none;color:var(--sub);padding-block:3px;font-size:15px}
+.n.hecha>span:first-child{text-decoration:line-through;color:var(--sub)}
+.n.u{background:var(--rojobg)}.n.p{background:var(--ambarbg)}
+.m{display:block;font-size:13.5px;color:var(--sub);margin-top:3px}
+.u .m b{color:var(--rojo)}.p .m b{color:var(--ambar)}.hecha .m{color:var(--verde)}
+.mas{position:absolute;right:10px;top:50%;translate:0 -50%;min-width:24px;height:24px;border-radius:12px;background:var(--bg);color:var(--ink);font:700 13px/24px Figtree,system-ui,sans-serif;text-align:center;padding:0 5px}
+@media(max-width:760px){
+#mapa{width:auto}li{flex-direction:column;align-items:stretch;gap:10px}li>ul{padding-left:22px}.n{max-width:100%;width:fit-content}button.n{min-height:44px}
+}
+</style>
+</head>
+<body>
+<header>
+<div><h1>Mapa de pendientes</h1><p id="cuando"></p></div>
+<div class="botones"><button id="abrir">Abrir todo</button><button id="cerrar">Cerrar ramas</button></div>
+</header>
+<div id="pronto"></div>
+<div id="lienzo"><div id="mapa"></div></div>
+<script>
+{
+const D={"generado": "2026-12-22T12:33-06:00", "raiz": {"t": "Mis pendientes", "h": [{"t": "Sistema de los colegios", "area": "crm-terranova", "h": [{"t": "Psicología", "seccion": true, "h": [{"t": "Entrevista psicopedagógica en el sistema", "h": [{"t": "Pasar al sistema el formato que ya usan, simplificado sin perder datos", "h": []}, {"t": "Unir admisiones con el departamento de psicología: el paso \"entrevista psicopedagógica\" del proceso se marca desde psicología, con su resultado", "h": []}, {"t": "Que el resultado alimente admitido / no admitido en admisiones", "h": []}, {"t": "Hacer los cambios que faltan (se dictan en el chat de Psicología)", "h": []}, {"t": "Respaldar y aplicar la migración", "h": []}, {"t": "Dar a la psicóloga su rol y su colegio, antes de agendar citas", "h": []}, {"t": "Fusionar el PR", "h": []}], "curso": true, "vence": "2027-01-06", "importante": true}]}, {"t": "Servicio al cliente", "seccion": true, "h": [{"t": "Que empiece a funcionar", "h": [{"t": "Al canalizar, que aparezcan nombres y puesto", "h": []}, {"t": "Situaciones solo: queja, sugerencia y felicitación", "h": []}, {"t": "Al descartar una situación, campo de texto para el motivo de descarte", "h": []}]}]}, {"t": "Admisiones", "seccion": true, "h": [{"t": "Fecha de seguimiento para leads convertidos", "h": [{"t": "Para saber cuándo recontactar a los ya inscritos y que paguen en el sistema los demás servicios", "h": [], "detalle": true}], "nota": "Va después de terminar con psicología", "vence": "2026-12-27", "importante": true, "est": "~1–2h"}, {"t": "Línea de tiempo en la ficha de prospecto", "h": [{"t": "Días que tarda cada prospecto en conseguir entrevista, visita guiada o conversión, comparado con su promedio", "h": [], "detalle": true}], "vence": "2026-12-27", "importante": true, "est": "~1–2h"}, {"t": "Botón de eliminar que se mantiene presionado 1–2 s y se va rellenando", "h": [], "vence": "2026-12-27", "importante": true, "est": "~1h"}, {"t": "Bandeja de hoy: arreglarla (ahorita no funciona)", "h": [{"t": "Que actualice el seguimiento de fechas: último mensaje y última respuesta", "h": [], "detalle": true}, {"t": "Que actualice el estado del lead", "h": [], "detalle": true}, {"t": "Ver si el selector de estado, hoy manual, puede volverse automático desde la bandeja", "h": [], "detalle": true}], "desde": "2027-01-07", "importante": true}, {"t": "Integrar al CRM las reservas de visitas guiadas de la página web", "h": [{"t": "Que la reserva cree el prospecto solo y lo ponga directo en el paso de visita guiada del proceso", "h": [], "detalle": true}, {"t": "Va después del formulario de Wix (mismo camino: página web → CRM)", "h": [], "detalle": true}, {"t": "Por confirmar: con qué se hacen hoy las reservas en la página", "h": [], "detalle": true}], "desde": "2027-01-07", "est": "~2–4h"}, {"t": "Revisar con admisiones que les funcione el confeti del botón \"convertido\" (ya está hecho)", "h": [], "vence": "2027-01-07", "est": "~15 min"}]}, {"t": "Algún día", "seccion": true, "cerrada": true, "h": [{"t": "Investigar la IA de Meta para admisiones", "h": [{"t": "Cuándo: después de que corra la cafetería y esté más terminada la segunda etapa de admisiones", "h": [], "detalle": true}, {"t": "Idea: que proponga mensajes de WhatsApp con el playbook; el personal los lee, corrige y los manda (no envío automático)", "h": [], "detalle": true}, {"t": "Primero entender qué puede hacer y hasta dónde llega", "h": [], "detalle": true}, {"t": "Después ver si puede reportar a Claude para actualizar el sistema, o si Claude puede leer los chats de WhatsApp", "h": [], "detalle": true}]}]}, {"t": "Terminado", "seccion": true, "cerrada": true, "h": [{"t": "Formulario del sistema para Wix (página pública → lead, antispam)", "hecha": true, "fin": "2026-12-21", "h": []}]}]}, {"t": "Cafetería", "area": "cafeteria-eic", "h": [{"t": "Terminar Fase 1 (uso interno: registro de compras, productos e insumos)", "h": [{"t": "Revisar qué ya funciona y escribir qué falta para Fase 1", "h": [], "vence": "2026-12-28", "est": "~1h"}], "vence": "2027-01-03", "urgente": true}]}]}};
+const COLOR={'crm-terranova':['light-dark(#0b6e74,#5cc9cf)','light-dark(#fff,#08292b)'],'cafeteria-eic':['light-dark(#a3471c,#f0a077)','light-dark(#fff,#33150a)']};
+const OTRO=['light-dark(#6a3fa0,#c4a3f0)','light-dark(#fff,#22103a)'];
+const hoy=new Date();hoy.setHours(0,0,0,0);
+const dia=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const faltan=s=>Math.round((dia(s)-hoy)/864e5);
+const corta=s=>dia(s).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'});
+const enDias=n=>n<-1?`venció hace ${-n} días`:n===-1?'venció ayer':n===0?'vence hoy':n===1?'vence mañana':`en ${n} días`;
+const nivel=n=>n.hecha?'':n.urgente||n.vence&&faltan(n.vence)<=3?'u':n.vence&&faltan(n.vence)<=7?'p':'';
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const hojas=n=>n.h.reduce((s,x)=>s+(x.detalle||x.hecha?0:1)+hojas(x),0);
+let guardado={};try{guardado=JSON.parse(localStorage.getItem('mapa-ramas'))||{}}catch{}
+const guardar=()=>{try{localStorage.setItem('mapa-ramas',JSON.stringify(guardado))}catch{}};
+const mapa=document.getElementById('mapa');
+const NS='http://www.w3.org/2000/svg';
+const pares=[],ramas=[];
+
+function nodo(n,nv,ruta,padre,color){
+  if(n.area)color=COLOR[n.area]||OTRO;
+  const li=el('li');if(color){li.style.setProperty('--c',color[0]);li.style.setProperty('--cs',color[1])}
+  const rama=n.h.length>0&&nv>0;
+  const c=el(rama?'button':'div',['n',nv===0?'raiz':n.area?'area':n.seccion?'seccion':n.detalle?'detalle':'',n.hecha?'hecha':'',nivel(n)].join(' '));
+  c.append(el('span','',n.t));
+  if(!n.area&&!n.seccion&&nv>0&&!n.detalle){
+    const m=el('span','m'),t=[];
+    if(n.fin)t.push('Terminado el '+corta(n.fin));
+    if(n.vence&&!n.hecha)m.append(el('b','',`${corta(n.vence)}, ${enDias(faltan(n.vence))}`));
+    if(n.urgente)t.push('urgente');if(n.curso)t.push('en curso');if(n.importante)t.push('importante');
+    if(n.desde)t.push('empieza después del '+corta(n.desde));if(n.est)t.push(n.est);if(n.nota)t.push(n.nota);
+    if(t.length)m.append((m.childNodes.length?' · ':'')+t.join(' · '));
+    if(m.childNodes.length)c.append(m);
+  }
+  li.append(c);if(padre)pares.push([padre,c,li]);
+  if(n.h.length){
+    const ul=el('ul');n.h.forEach(x=>ul.append(nodo(x,nv+1,ruta+'/'+x.t,c,color)));li.append(ul);
+    if(rama){
+      const mas=el('span','mas');c.append(mas);
+      const def=n.area||n.seccion?!n.cerrada:!!(n.curso||n.urgente);
+      const pon=v=>{ul.hidden=!v;ul.style.display=v?'':'none';c.setAttribute('aria-expanded',v);mas.textContent=v?'–':(hojas(n)||n.h.length)};
+      pon(guardado[ruta]??def);
+      c.onclick=()=>{const v=ul.hidden;pon(v);guardado[ruta]=v;guardar();lineas()};
+      ramas.push({ruta,pon,area:!!n.area});
+    }
+  }
+  return li;
+}
+const svg=document.createElementNS(NS,'svg');svg.setAttribute('aria-hidden','true');
+const ul=el('ul');ul.append(nodo(D.raiz,0,'',null,null));mapa.append(svg,ul);
+
+function lineas(){
+  const o=mapa.getBoundingClientRect(),movil=matchMedia('(max-width:760px)').matches;svg.replaceChildren();
+  for(const[a,b,li]of pares){
+    if(!b.offsetParent)continue;
+    const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),g=document.createElementNS(NS,'path');
+    const y2=q.top+q.height/2-o.top,x2=q.left-o.left;let d;
+    if(movil){const x=p.left-o.left+10,y=p.bottom-o.top;d=`M${x} ${y}V${y2-8}Q${x} ${y2} ${x+8} ${y2}H${x2}`}
+    else{const x=p.right-o.left,y=p.top+p.height/2-o.top,k=(x2-x)/2;d=`M${x} ${y}C${x+k} ${y} ${x2-k} ${y2} ${x2} ${y2}`}
+    g.setAttribute('d',d);g.setAttribute('fill','none');g.setAttribute('stroke-width','2.5');g.style.stroke=getComputedStyle(li).getPropertyValue('--c');g.style.opacity=.55;
+    svg.append(g);
+  }
+}
+const todas=v=>{ramas.forEach(r=>{const x=v||r.area;r.pon(x);guardado[r.ruta]=x});guardar();lineas()};
+document.getElementById('abrir').onclick=()=>todas(true);
+document.getElementById('cerrar').onclick=()=>todas(false);
+document.getElementById('cuando').textContent='Actualizado el '+new Date(D.generado).toLocaleString('es-MX',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+const lista=[];(function ve(n){if(n.vence&&!n.hecha)lista.push(n);n.h.forEach(ve)})(D.raiz);
+lista.sort((a,b)=>a.vence<b.vence?-1:a.vence>b.vence?1:0);
+const pronto=document.getElementById('pronto');
+if(lista.length){const f=lista[0].vence,x=lista.filter(n=>n.vence===f);pronto.append(el('b','','Lo primero que vence:'),el('span','',`${corta(f)}, ${enDias(faltan(f))} · ${x.length} ${x.length===1?'pendiente':'pendientes'}`))}
+const ro=new ResizeObserver(lineas);ro.observe(mapa);document.fonts?.ready.then(lineas);
+}
+</script>
+</body>
+</html>
